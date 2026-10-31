@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2176737293916851107}
   - component: {fileID: 737375634371462537}
   - component: {fileID: 2640483273018223080}
+  - component: {fileID: 4800830562330175467}
   m_Layer: 5
   m_Name: ItemSlot
   m_TagString: Untagged
@@ -75,3 +76,17 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4800830562330175467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3414296504375240450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ab207561f81d543a7d2b2ce769e3c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySlot
+  image: {fileID: 2640483273018223080}
+  selectedColor: {r: 0.2830189, g: 0.27196255, b: 0.18823425, a: 1}

@@ -1007,7 +1007,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
   slotContainer: {fileID: 874029436}
-  slotPrefab: {fileID: 2640483273018223080, guid: af9ba39fbc4750140a9b6fbe2897d061, type: 3}
+  slotPrefab: {fileID: 4800830562330175467, guid: af9ba39fbc4750140a9b6fbe2897d061, type: 3}
 --- !u!1 &1325626078
 GameObject:
   m_ObjectHideFlags: 0
