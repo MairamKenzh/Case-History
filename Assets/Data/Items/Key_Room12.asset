@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Key_Room12
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: '  Room 12 Key'
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: cf19b966c822c214fa19755b552fcd30, type: 3}
   description: '  A brass key. The tag reads "12", but someone scratched out "Ward"
     underneath.
 
