@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class Interactable : MonoBehaviour,  IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
+        public static event Action<string> DescriptionRequested;
         [SerializeField] private string description = "An old clock. It stopped at 3:15.";
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -17,7 +19,7 @@ public class Interactable : MonoBehaviour,  IPointerEnterHandler, IPointerExitHa
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log(description);
+        DescriptionRequested?.Invoke(description);
     }
     
 }
