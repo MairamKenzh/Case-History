@@ -7,8 +7,9 @@ public class Inventory : MonoBehaviour
     public static event Action<ItemData> ItemAdded;
     public static event Action<ItemData> SelectionChanged;
 
+    public static ItemData SelectedItem { get; private set; }
+
     private readonly List<ItemData> items = new List<ItemData>();
-    private ItemData selectedItem;
 
     private void OnEnable()
     {
@@ -36,15 +37,15 @@ public class Inventory : MonoBehaviour
 
     private void Select(ItemData item)
     {
-        if (selectedItem == item)
+        if (SelectedItem == item)
         {
-            selectedItem = null;
+            SelectedItem = null;
         }
         else
         {
-            selectedItem = item;
+            SelectedItem = item;
         }
 
-        SelectionChanged?.Invoke(selectedItem);
+        SelectionChanged?.Invoke(SelectedItem);
     }
 }

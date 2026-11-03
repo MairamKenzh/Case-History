@@ -11,11 +11,13 @@ public class DescriptionBox : MonoBehaviour
     private void OnEnable()
     {
         Interactable.DescriptionRequested += Show;
+         LockedDoor.MessageRequested += Show;
     }
 
     private void OnDisable()
     {
         Interactable.DescriptionRequested -= Show;
+        LockedDoor.MessageRequested -= Show;
     }
 
     private void Start()
