@@ -6,6 +6,7 @@ public class Inventory : MonoBehaviour
 {
     public static event Action<ItemData> ItemAdded;
     public static event Action<ItemData> SelectionChanged;
+    public static event Action<ItemData> ItemRemoved;
 
     public static ItemData SelectedItem { get; private set; }
 
@@ -15,12 +16,14 @@ public class Inventory : MonoBehaviour
     {
         Pickup.PickedUp += Add;
         InventorySlot.Clicked += Select;
+        LockedDoor.ItemUsed += Remove;
     }
 
     private void OnDisable()
     {
         Pickup.PickedUp -= Add;
         InventorySlot.Clicked -= Select;
+        LockedDoor.ItemUsed -= Remove;
     }
 
     private void Add(ItemData item)
@@ -47,5 +50,17 @@ public class Inventory : MonoBehaviour
         }
 
         SelectionChanged?.Invoke(SelectedItem);
+    }
+
+    private void Remove(ItemData item)
+    {
+        items.Remove(item);
+        ItemRemoved?.Invoke(item);
+
+        if (SelectedItem == item)
+        {
+            SelectedItem = null;
+            SelectionChanged?.Invoke(null);
+        }
     }
 }

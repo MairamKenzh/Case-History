@@ -12,12 +12,14 @@ public class InventoryUI : MonoBehaviour
     {
         Inventory.ItemAdded += AddSlot;
         Inventory.SelectionChanged += UpdateSelection;
+        Inventory.ItemRemoved += RemoveSlot;
     }
 
     private void OnDisable()
     {
         Inventory.ItemAdded -= AddSlot;
         Inventory.SelectionChanged -= UpdateSelection;
+        Inventory.ItemRemoved -= RemoveSlot;
     }
 
     private void AddSlot(ItemData item)
@@ -25,6 +27,18 @@ public class InventoryUI : MonoBehaviour
         InventorySlot slot = Instantiate(slotPrefab, slotContainer);
         slot.Setup(item);
         slots.Add(slot);
+    }
+
+    private void RemoveSlot(ItemData item)
+    {
+        InventorySlot slot = slots.Find(s => s.Item == item);
+        if (slot == null)
+        {
+            return;
+        }
+
+        slots.Remove(slot);
+        Destroy(slot.gameObject);
     }
 
     private void UpdateSelection(ItemData selected)
