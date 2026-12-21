@@ -34,7 +34,7 @@ public class TrainIntro : MonoBehaviour
 
     private IEnumerator Start()
     {
-        objectiveText.text = "";
+        if (objectiveText != null) objectiveText.text = "";
 
         difficultyPanel.Show();
         yield return new WaitUntil(() => chosen);
@@ -42,9 +42,12 @@ public class TrainIntro : MonoBehaviour
         introCard.Show();
         yield return new WaitUntil(() => introClosed);
 
-        dialogueBox.Open(startDialogue);
-        yield return new WaitUntil(() => dialogueDone);
+        if (dialogueBox != null && startDialogue != null)
+        {
+            dialogueBox.Open(startDialogue);
+            yield return new WaitUntil(() => dialogueDone);
+        }
 
-        objectiveText.text = "Цель: найти дневник";
+        if (objectiveText != null) objectiveText.text = "Максат: күндөлүктү табуу";
     }
 }
